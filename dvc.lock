@@ -1,0 +1,32 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run python scripts/prepare_data.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 32e1d1a40d6d6aa577310693293d6a09.dir
+      size: 657008
+      nfiles: 3
+    - path: scripts/prepare_data.py
+      hash: md5
+      md5: 567d4702d9d6fc879cae6c99e304d891
+      size: 791
+    - path: src/dante_gen/data.py
+      hash: md5
+      md5: 46f53213dab846a3e81b00ed9ef75430
+      size: 2798
+    - path: src/dante_gen/prepare.py
+      hash: md5
+      md5: 96c86a7ee4fb02f25284f648177903eb
+      size: 2500
+    params:
+      params.yaml:
+        prepare.seed: 42
+        prepare.test_every: 10
+        prepare.val_offset: 5
+    outs:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: f54ca56e773b96a069b7f000976cffd8
+      size: 479039

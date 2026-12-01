@@ -1,0 +1,4 @@
+prepare:
+  test_every: 10
+  val_offset: 5
+  seed: 42 
