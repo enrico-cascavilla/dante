@@ -1,0 +1,14 @@
+stages:
+  prepare:
+    cmd: uv run python scripts/prepare_data.py
+    deps:
+    - data/raw
+    - scripts/prepare_data.py
+    - src/dante_gen/data.py
+    - src/dante_gen/prepare.py
+    params:
+    - prepare.seed
+    - prepare.test_every
+    - prepare.val_offset
+    outs:
+    - data/processed/corpus.parquet
